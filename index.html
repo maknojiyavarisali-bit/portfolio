@@ -922,38 +922,12 @@ html.fo-anim-on .quicknav.fo-float{position:fixed;top:14px;left:50%;transform:tr
 </script>
 
 
-<!-- Fo animation layer 3: black + blue + pink glow theme -->
-<style>
-:root{--lime:#ff4ecd;}
-html.fo-anim-on .hn-word{text-shadow:0 0 16px rgba(29,78,216,.65),0 0 44px rgba(255,78,205,.30);}
-html.fo-anim-on .hn-kicker,html.fo-anim-on .hn-roles{text-shadow:0 0 14px rgba(255,78,205,.35);}
-.cat:hover{box-shadow:0 0 0 2px var(--blue),0 0 30px rgba(29,78,216,.55),0 0 64px rgba(255,78,205,.28) !important;}
-.btn-hf:hover,.quicknav a:hover{box-shadow:0 0 22px rgba(255,78,205,.45),0 0 44px rgba(29,78,216,.35);}
-.fo-marquee{background:linear-gradient(90deg,var(--blue),#ff4ecd,var(--blue));color:#fff;border-color:#ff4ecd;}
-.fo-orb2{position:absolute;pointer-events:none;border-radius:50%;filter:blur(70px);opacity:.30;background:radial-gradient(circle at 60% 40%,#ff4ecd,transparent 70%);animation:foDrift2 18s ease-in-out infinite alternate;}
-@keyframes foDrift2{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,50px) scale(1.2)}}
-.quicknav.fo-float{box-shadow:0 0 26px rgba(29,78,216,.45),0 0 52px rgba(255,78,205,.22);}
-@media (prefers-reduced-motion: reduce){.fo-orb2{animation:none !important;}}
-</style>
-<script>
-(function(){
-  var d=document, hero=d.querySelector('.hero');
-  if(hero && !hero.querySelector('.fo-orb2')){
-    var o=d.createElement('div'); o.className='fo-orb2'; o.setAttribute('aria-hidden','true');
-    o.style.cssText='width:460px;height:460px;bottom:-140px;left:-100px;';
-    hero.insertBefore(o, hero.firstChild);
-  }
-})();
-</script>
-
-
-<!-- Fo animation layer 4: contain glows, soften -->
+<!-- Fo animation layer 4: containment fix + original palette + normal cursor -->
 <style>
 .hero{overflow:hidden;}
 .fo-orb{opacity:.16 !important;}
-.fo-orb2{opacity:.18 !important;}
-html.fo-anim-on .hn-word{text-shadow:0 0 12px rgba(29,78,216,.5),0 0 30px rgba(255,78,205,.22);}
-html.fo-anim-on .hn-kicker,html.fo-anim-on .hn-roles{text-shadow:none;}
+body,a,button,.cat,.toc-item{cursor:auto !important;}
+.cur-dot,.cur-ring{display:none !important;}
 </style>
 
 </body>
