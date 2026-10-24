@@ -875,5 +875,51 @@ html.fo-anim-on .quicknav.fo-float{position:fixed;top:14px;left:50%;transform:tr
   up();
 })();
 </script>
+
+<!-- Fo animation layer 2: marquee ribbon, availability pulse, card float, hero glow -->
+<style>
+.fo-marquee{overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--lime);color:var(--ink);}
+.fo-marquee-track{display:flex;width:max-content;animation:foSlide 22s linear infinite;}
+.fo-marquee-track span{display:inline-block;padding:8px 0;font-family:'Archivo Black',sans-serif;font-size:14px;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;}
+@keyframes foSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fo-avail{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;vertical-align:middle;}
+.fo-avail i{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:foPulse 1.6s ease-in-out infinite;}
+@keyframes foPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}55%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+@keyframes foCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.fo-orb{position:absolute;pointer-events:none;border-radius:50%;filter:blur(60px);opacity:.28;background:radial-gradient(circle at 35% 35%, var(--blue), transparent 70%);animation:foDrift 14s ease-in-out infinite alternate;}
+@keyframes foDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-40px) scale(1.15)}}
+@media (prefers-reduced-motion: reduce){.fo-marquee-track,.fo-avail i,.fo-orb{animation:none !important;}}
+</style>
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var d=document;
+  // 1. marquee ribbon right after the hero
+  var hero=d.querySelector('.hero');
+  if(hero && !d.querySelector('.fo-marquee')){
+    var words='PACKAGING \u2022 LOGOS \u2022 BRANDING \u2022 SOCIAL MEDIA \u2022 PRESENTATION \u2022 CORELDRAW \u2022 ILLUSTRATOR \u2022 PHOTOSHOP \u00a0\u00a0';
+    var m=d.createElement('div'); m.className='fo-marquee'; m.setAttribute('aria-hidden','true');
+    m.innerHTML='<div class="fo-marquee-track"><span>'+words+'</span><span>'+words+'</span></div>';
+    hero.parentNode.insertBefore(m, hero.nextSibling);
+  }
+  // 2. availability pill with pulsing dot at the top of the hero
+  var top=d.querySelector('.hn-top');
+  if(top && !d.querySelector('.fo-avail')){
+    var a=d.createElement('span'); a.className='fo-avail';
+    a.innerHTML='<i></i>Open to work \u2014 remote or Mumbai';
+    top.insertBefore(a, top.firstChild);
+  }
+  // 3. gentle staggered float on the category cards
+  var cats=d.querySelectorAll('.cat');
+  for(var i=0;i<cats.length;i++){ cats[i].style.animation='foCardFloat '+(5.5+(i%3)*1.2)+'s ease-in-out '+(i*0.35)+'s infinite'; }
+  // 4. soft blue glow drifting behind the hero content
+  if(hero && !hero.querySelector('.fo-orb')){
+    var o=d.createElement('div'); o.className='fo-orb'; o.setAttribute('aria-hidden','true');
+    o.style.cssText='width:420px;height:420px;top:-120px;right:-80px;';
+    hero.insertBefore(o, hero.firstChild);
+  }
+})();
+</script>
+
 </body>
 </html>
