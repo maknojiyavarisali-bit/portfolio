@@ -918,5 +918,64 @@ body,a,button,.cat,.toc-item{cursor:auto !important;}
 .cur-dot,.cur-ring{display:none !important;}
 </style>
 
+
+<!-- Fo animation layer 5: draggable tool icons (Ps, Ai, Cdr) -->
+<style>
+.tool{pointer-events:auto !important;cursor:grab !important;}
+.tool.fo-drag{animation:none !important;cursor:grabbing !important;opacity:1;filter:none;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:60;}
+.tool.fo-spin{animation:foSpin .55s cubic-bezier(.34,1.56,.64,1) !important;}
+@keyframes foSpin{0%{transform:scale(1) rotate(0)}55%{transform:scale(1.18) rotate(200deg)}100%{transform:scale(1) rotate(360deg)}}
+.fo-hint{position:absolute;font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8b8b93;pointer-events:none;}
+</style>
+<script>
+(function(){
+  var d=document;
+  var tools=d.querySelectorAll('.tool');
+  if(!tools.length) return;
+  var hint=d.createElement('div'); hint.className='fo-hint'; hint.textContent='Drag me \u2022 double-click to reset';
+  tools[0].parentNode.appendChild(hint);
+  tools.forEach(function(t){
+    var home=null, drag=false, moved=false, sx=0, sy=0, ol=0, ot=0;
+    function homePos(){
+      var p=t.offsetParent, pr=p.getBoundingClientRect(), r=t.getBoundingClientRect();
+      home={l:r.left-pr.left, t:r.top-pr.top};
+    }
+    t.addEventListener('pointerdown',function(e){
+      if(!home) homePos();
+      drag=true; moved=false; sx=e.clientX; sy=e.clientY;
+      var p=t.offsetParent, pr=p.getBoundingClientRect(), r=t.getBoundingClientRect();
+      ol=r.left-pr.left; ot=r.top-pr.top;
+      t.classList.add('fo-drag'); t.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    t.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      var dx=e.clientX-sx, dy=e.clientY-sy;
+      if(Math.abs(dx)>5||Math.abs(dy)>5) moved=true;
+      var p=t.offsetParent, pr=p.getBoundingClientRect();
+      var nl=ol+dx, nt=ot+dy;
+      nl=Math.max(0,Math.min(nl,pr.width-t.offsetWidth));
+      nt=Math.max(0,Math.min(nt,pr.height-t.offsetHeight));
+      t.style.left=nl+'px'; t.style.top=nt+'px';
+      if(t.classList.contains('t1')||t.classList.contains('t2')||t.classList.contains('t3')){t.style.transform='none';}
+      hint.style.left=(nl+t.offsetWidth+8)+'px'; hint.style.top=(nt+6)+'px';
+    });
+    t.addEventListener('pointerup',function(){
+      if(!drag) return; drag=false;
+      t.classList.remove('fo-drag');
+      if(!moved){ t.classList.add('fo-spin'); setTimeout(function(){t.classList.remove('fo-spin');},600); }
+    });
+    t.addEventListener('dblclick',function(){
+      if(!home) return;
+      t.style.left=home.l+'px'; t.style.top=home.t+'px';
+      if(t.classList.contains('t1')) t.style.transform='rotate(-14deg)';
+      if(t.classList.contains('t2')) t.style.transform='rotate(12deg)';
+      if(t.classList.contains('t3')) t.style.transform='rotate(-8deg)';
+      t.classList.add('fo-spin'); setTimeout(function(){t.classList.remove('fo-spin');},600);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
